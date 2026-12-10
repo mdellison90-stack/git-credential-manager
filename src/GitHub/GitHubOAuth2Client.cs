@@ -104,7 +104,8 @@ namespace GitHub
                 RefreshToken = RefreshToken,
                 // GitHub returns a comma-separated list of scopes, rather than the expected
                 // space-delimited list as defined in RFC 6749 section 3.3.
-                Scopes = Scope?.Split(',')
+                // Trim entries and remove empties to avoid issues with whitespace or trailing commas.
+                Scopes = Scope?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
             };
         }
     }
