@@ -212,6 +212,15 @@ namespace GitHub
 
             if (GitHubHostProvider.IsGitHubProxima(targetUri, out string proximaSubdomain))
             {
+                // For Proxima tenants, `targetUri` may already be the API host (e.g. https://api.octocorp.ghe.com).
+                // In that case the extracted subdomain can be `api.octocorp`, which would otherwise yield
+                // https://api.api.octocorp.ghe.com/... (invalid). Normalize by stripping a leading `api.`.
+                const string apiPrefix = "api.";
+                if (proximaSubdomain.StartsWith(apiPrefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    proximaSubdomain = proximaSubdomain.Substring(apiPrefix.Length);
+                }
+
                 return new Uri($"https://api.{proximaSubdomain}.ghe.com/{apiUrl}");
             }
 
