@@ -22,6 +22,7 @@ namespace GitCredentialManager.Commands
             : base("diagnose", "Run diagnostics and gather logs to diagnose problems with Git Credential Manager")
         {
             EnsureArgument.NotNull(context, nameof(context));
+            EnsureArgument.NotNull(ansiConsole, nameof(ansiConsole));
 
             _context = context;
             _ansiConsole = ansiConsole;
